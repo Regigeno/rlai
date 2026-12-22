@@ -6,20 +6,26 @@ interface NumberFieldProps {
   min: number
   max: number
   integer?: boolean
+  /** Also reports valid values while typing. Use it when a change does not restart the run. */
+  live?: boolean
   onChange: (value: number) => void
 }
 
 /** Commits on blur or Enter, so half-typed values never restart a run. Out-of-range values are clamped. */
-export function NumberField({ label, value, min, max, integer = false, onChange }: NumberFieldProps) {
+export function NumberField({ label, value, min, max, integer = false, live = false, onChange }: NumberFieldProps) {
   const [draft, setDraft] = useState<string | null>(null)
+
+  const report = (text: string) => {
+    const parsed = Number(text)
+    if (text.trim() === '' || !Number.isFinite(parsed)) return
+    const next = Math.min(max, Math.max(min, integer ? Math.round(parsed) : parsed))
+    if (next !== value) onChange(next)
+  }
 
   const commit = () => {
     if (draft === null) return
     setDraft(null)
-    const parsed = Number(draft)
-    if (draft.trim() === '' || !Number.isFinite(parsed)) return
-    const next = Math.min(max, Math.max(min, integer ? Math.round(parsed) : parsed))
-    if (next !== value) onChange(next)
+    report(draft)
   }
 
   return (
@@ -33,7 +39,10 @@ export function NumberField({ label, value, min, max, integer = false, onChange 
         min={min}
         max={max}
         value={draft ?? value}
-        onChange={(event) => setDraft(event.target.value)}
+        onChange={(event) => {
+          setDraft(event.target.value)
+          if (live) report(event.target.value)
+        }}
         onBlur={commit}
         onKeyDown={(event) => {
           if (event.key === 'Enter') commit()

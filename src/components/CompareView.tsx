@@ -58,10 +58,10 @@ function AgentGrid({ index, env, shortest, range }: AgentGridProps) {
   return (
     <section aria-label={compare ? `Agent ${style.letter}: ${name}` : name} className="flex min-h-0 min-w-0 flex-col gap-2">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-        <h3 className="flex items-center gap-2 font-semibold">
+        <h2 className="flex items-center gap-2 font-semibold">
           {compare && <AgentBadge index={index} />}
           {name}
-        </h3>
+        </h2>
         <span className="text-muted">
           Episode{' '}
           <span className="text-ink" data-testid={`episode-${index}`}>

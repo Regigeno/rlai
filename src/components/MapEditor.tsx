@@ -53,6 +53,7 @@ function BrushPicker() {
             label="Reward to paint"
             value={brushReward}
             {...LIMITS.reward}
+            live
             onChange={(value) => usePlayground.setState({ brushReward: value })}
           />
         </div>
