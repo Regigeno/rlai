@@ -1,2 +1,118 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/ibm-plex-sans';
+
+@theme {
+  --breakpoint-desk: 72rem;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-control: var(--control);
+  --color-agent-a: var(--agent-a);
+  --color-agent-b: var(--agent-b);
+  --color-danger: var(--danger);
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#e9edf1, #0e151c);
+  --panel: light-dark(#ffffff, #17212b);
+  --line: light-dark(#ccd5dd, #2c3a47);
+  --ink: light-dark(#14202b, #e6ecf1);
+  --muted: light-dark(#4d5c6a, #9fb0be);
+  --control: light-dark(#eef2f5, #202d39);
+  --agent-a: light-dark(#0b5fc0, #74b4ff);
+  --agent-b: light-dark(#b03c08, #ff9c61);
+  --danger: light-dark(#a3182c, #ff8d9b);
+  --cell-empty: light-dark(#ffffff, #223040);
+  --cell-wall: light-dark(#8d9aa6, #55636f);
+  --cell-goal: #0d6b5f;
+  --cell-hazard: #8c2457;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  select,
+  input[type='checkbox'],
+  input[type='range'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--agent-a);
+    outline-offset: 2px;
+  }
+
+  input[type='range'],
+  input[type='checkbox'] {
+    accent-color: var(--ink);
+  }
+
+  dialog::backdrop {
+    background: rgb(8 14 20 / 0.55);
+  }
+}
+
+@layer components {
+  .field {
+    @apply h-9 rounded-md border border-line bg-control px-2.5 text-sm text-ink;
+  }
+
+  .button {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md border border-line bg-panel px-3 text-sm font-medium text-ink transition-colors hover:bg-control disabled:opacity-45 motion-reduce:transition-none;
+  }
+
+  .button-primary {
+    @apply border-ink bg-ink text-panel hover:bg-ink hover:opacity-90;
+  }
+
+  .button-icon {
+    @apply w-9 px-0;
+  }
+
+  /* The focus ring of an SVG cell is drawn inside the map, because browsers place outlines on SVG groups inconsistently. */
+  .grid-cell {
+    outline: none;
+  }
+
+  .grid-cell .focus-ring {
+    opacity: 0;
+  }
+
+  .grid-cell:focus-visible .focus-ring {
+    opacity: 1;
+  }
+
+  .agent-marker {
+    transition: transform 110ms linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-marker {
+      transition: none;
+    }
+  }
+}
